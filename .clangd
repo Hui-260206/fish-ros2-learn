@@ -1,4 +1,5 @@
 CompileFlags:
   Add:
     - -std=c++17
-    - -I/opt/ros/${ROS_DISTRO}/include/**
+    - -I/opt/ros/humble/include
+    - -I/home/helixschen/fish-ros2-learn/chapt2/04_multithread/src/multithread_cpp_demo/include
