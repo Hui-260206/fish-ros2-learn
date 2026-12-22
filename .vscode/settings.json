@@ -1,3 +1,21 @@
 {
-    "cmake.sourceDirectory": "/home/helixschen/fish-ros2-learn/chapt2/01_first_node"
+    "cmake.sourceDirectory": "/home/helixschen/fish-ros2-learn/chapt2/01_first_node",
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+
+    "python.languageServer": "None",
+
+    "basedpyright.analysis.typeCheckingMode": "standard",
+    "basedpyright.analysis.diagnosticMode": "openFilesOnly",
+    "basedpyright.analysis.extraPaths": [
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "basedpyright.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "error",
+        "reportUndefinedVariable": "error",
+        "reportGeneralTypeIssues": "error",
+        "reportMissingTypeStubs": "none",
+        "reportUnusedImport": "warning"
+    },
+    "basedpyright.analysis.logLevel": "Information"
 }
