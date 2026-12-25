@@ -1,5 +1,7 @@
 CompileFlags:
   Add:
     - -std=c++17
-    - -I/opt/ros/humble/include
+    # 该目录是 /opt/ros/humble/include 下各包目录的软链接集合，一行即可覆盖全部 ROS 包头文件
+    # 新增 ROS 包后重建：for d in /opt/ros/humble/include/*/; do n=$(basename $d); ln -sfn $d$n ~/.cache/ros2_clangd_include/$n; done
+    - -isystem/home/helixschen/.cache/ros2_clangd_include
     - -I/home/helixschen/fish-ros2-learn/chapt2/04_multithread/src/multithread_cpp_demo/include
