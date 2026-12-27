@@ -5,3 +5,11 @@ CompileFlags:
     # 新增 ROS 包后重建：for d in /opt/ros/humble/include/*/; do n=$(basename $d); ln -sfn $d$n ~/.cache/ros2_clangd_include/$n; done
     - -isystem/home/helixschen/.cache/ros2_clangd_include
     - -I/home/helixschen/fish-ros2-learn/chapt2/04_multithread/src/multithread_cpp_demo/include
+    # 项目自定义接口包（status_interfaces）
+    - -I/home/helixschen/fish-ros2-learn/chapt3/03_topic_project_ws/install/status_interfaces/include/status_interfaces
+    # Qt5
+    - -I/usr/include/x86_64-linux-gnu/qt5
+    - -I/usr/include/x86_64-linux-gnu/qt5/QtCore
+    - -I/usr/include/x86_64-linux-gnu/qt5/QtGui
+    - -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets
+    - -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++
