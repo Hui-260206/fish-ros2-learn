@@ -8,7 +8,8 @@
     "basedpyright.analysis.diagnosticMode": "openFilesOnly",
     "basedpyright.analysis.extraPaths": [
         "/opt/ros/humble/lib/python3.10/site-packages",
-        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+        "/opt/ros/humble/local/lib/python3.10/dist-packages",
+        "/home/helixschen/fish-ros2-learn/chapt3/03_topic_project_ws/install/status_interfaces/local/lib/python3.10/dist-packages"
     ],
     "basedpyright.analysis.diagnosticSeverityOverrides": {
         "reportMissingImports": "error",
