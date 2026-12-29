@@ -10,7 +10,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + "/resource", ['resource/default.jpeg']),
+        ('share/' + package_name + "/resource", ['resource/default.jpeg', 'resource/test1.jpeg']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -27,6 +27,7 @@ setup(
         'console_scripts': [
             'learn_face_detect = demo_python_service.learn_face_detect:main',
             'face_detect_node = demo_python_service.face_detect_node:main',
+            'face_detect_client = demo_python_service.face_detect_client:main',
         ],
     },
 )

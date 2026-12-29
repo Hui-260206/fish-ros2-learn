@@ -14,7 +14,7 @@ class FaceDetectNode(Node):
         self.default_path = get_package_share_directory('demo_python_service') + '/resource/default.jpeg'
         self.bridge = CvBridge()
         self.model = 'hog'
-        self.number_of_times_to_upsample = 1
+        self.number_of_times_to_upsample =3
 
     def detect_face(self, request, response):
         if request.image.data:
