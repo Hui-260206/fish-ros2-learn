@@ -19,9 +19,22 @@ class FaceDetectClient(Node):
             cv2.rectangle(self.image, (left, top), (right, bottom), (0, 255, 0), 4)
         cv2.imshow('Face Detection', self.image)
         cv2.waitKey(0)
-    
+
+    def show_result_callback(self, future):
+        response = future.result()
+        if response is None:
+            self.get_logger().error("服务端返回空响应")
+            return
+        for i in range(response.number):
+            top, right, bottom, left = response.top[i], response.right[i], response.bottom[i], response.left[i]
+            cv2.rectangle(self.image, (left, top), (right, bottom), (0, 255, 0), 4)
+        cv2.imshow('Face Detection', self.image)
+        cv2.waitKey(0)
+        cv2.destroyAllWindows()
+        rclpy.shutdown()
+
     def send_request(self):
-        while rclpy.ok() and self.client.wait_for_service(1)==False:
+        while rclpy.ok() and self.client.wait_for_service(1) is False:
             self.get_logger().info(f"等待服务端上线....")
             
         request = FaceDetector.Request()
@@ -38,10 +51,17 @@ class FaceDetectClient(Node):
         self.show_result(response)
 
     def send_request2(self):
-        pass
+        while rclpy.ok() and self.client.wait_for_service(1) is False:
+            self.get_logger().info(f"等待服务端上线....")
+            
+        request = FaceDetector.Request()
+        request.image = self.bridge.cv2_to_imgmsg(self.image)
+
+        self.client.call_async(request).add_done_callback(self.show_result_callback)
         
 def main(args=None):
     rclpy.init(args=args) 
     node = FaceDetectClient() 
-    node.send_request()
+    node.send_request2()
+    rclpy.spin(node)
     rclpy.shutdown() 
