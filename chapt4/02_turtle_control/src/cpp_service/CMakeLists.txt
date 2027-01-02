@@ -13,10 +13,13 @@ find_package(geometry_msgs REQUIRED)
 find_package(turtlesim REQUIRED)
 
 add_executable(turtle_control src/turtle_contorl.cpp)
+add_executable(turtle_client src/turtle_client.cpp)
+
 ament_target_dependencies(turtle_control turtle_interfaces rclcpp geometry_msgs turtlesim)
+ament_target_dependencies(turtle_client turtle_interfaces rclcpp geometry_msgs turtlesim)
 
 install(TARGETS 
-turtle_control 
+turtle_control turtle_client
 DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
