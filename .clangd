@@ -7,6 +7,8 @@ CompileFlags:
     - -I/home/helixschen/fish-ros2-learn/chapt2/04_multithread/src/multithread_cpp_demo/include
     # 项目自定义接口包（status_interfaces）
     - -I/home/helixschen/fish-ros2-learn/chapt3/03_topic_project_ws/install/status_interfaces/include/status_interfaces
+    # 项目自定义接口包（turtle_interfaces）
+    - -I/home/helixschen/fish-ros2-learn/chapt4/02_turtle_control/install/turtle_interfaces/include/turtle_interfaces
     # Qt5
     - -I/usr/include/x86_64-linux-gnu/qt5
     - -I/usr/include/x86_64-linux-gnu/qt5/QtCore
