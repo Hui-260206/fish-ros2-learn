@@ -20,7 +20,6 @@ public:
     }
 
     void send_request() {
-
         // 1.等待服务端上线
         while (!client_->wait_for_service(std::chrono::seconds(1))) {
             //等待时检测rclcpp的状态
